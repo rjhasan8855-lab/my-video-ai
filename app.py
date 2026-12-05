@@ -1,4 +1,4 @@
-mport streamlit as st
+import streamlit as st
 from huggingface_hub import InferenceClient
 from deep_translator import MyMemoryTranslator
 

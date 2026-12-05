@@ -1,4 +1,4 @@
-import streamlit as st
+mport streamlit as st
 from huggingface_hub import InferenceClient
 from deep_translator import MyMemoryTranslator
 
@@ -16,5 +16,5 @@ if st.button("Create Video") and prompt:
             en_prompt = MyMemoryTranslator(source="bn-IN", target="en-GB").translate(prompt)
         except:
             en_prompt = prompt
-        vid = client.text_to_video(en_prompt, model="ali-vilab/text-to-video-ms-1.7b")
+        vid = client.text_to_video(en_prompt, model="Wan-AI/Wan2.1-T2V-14B")
         st.video(vid)

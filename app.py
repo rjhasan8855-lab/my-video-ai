@@ -1,7 +1,6 @@
-
 import streamlit as st
 from huggingface_hub import InferenceClient
-from deep_translator import GoogleTranslator
+from deep_translator import MyMemoryTranslator
 
 st.title("My Video AI")
 pw = st.sidebar.text_input("Password", type="password")
@@ -13,6 +12,9 @@ prompt = st.text_area("বাংলায় বা ইংরেজিতে লি
 
 if st.button("Create Video") and prompt:
     with st.spinner("ভিডিও তৈরি হচ্ছে..."):
-        en_prompt = GoogleTranslator(source="auto", target="en").translate(prompt)
+        try:
+            en_prompt = MyMemoryTranslator(source="bn-IN", target="en-GB").translate(prompt)
+        except:
+            en_prompt = prompt
         vid = client.text_to_video(en_prompt, model="ali-vilab/text-to-video-ms-1.7b")
         st.video(vid)
